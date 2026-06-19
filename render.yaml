@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: restaurant-pos-app
+    runtime: static
+    rootDir: restaurant_pos_app
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./build
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
